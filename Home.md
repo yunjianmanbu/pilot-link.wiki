@@ -1,30 +1,31 @@
-# Pilot Link 手机端 · Wiki
+# Pilot Link · Wiki
 
-Pilot Link 是装在手机上的那一半：读电脑上的会话、接着聊、批准工具调用。它通过 WebSocket
-连到你电脑上的桌面端，消息端到端加密；中间那段由中继转发帧，中继不存内容也不持密钥。
+**English** | [中文](Home.zh-CN)
 
-![CI](https://github.com/yunjianmanbu/pilot-link/actions/workflows/ci.yml/badge.svg)
+Pilot Link is the half that lives on your phone: it reads sessions from your computer, continues the conversation and approves tool calls. It connects to the desktop agent over WebSocket with end-to-end encryption; the relay in between only forwards frames and neither stores content nor holds keys.
 
-## 先看这几处
+[![CI](https://github.com/yunjianmanbu/pilot-link/actions/workflows/ci.yml/badge.svg)](https://github.com/yunjianmanbu/pilot-link/actions/workflows/ci.yml)
 
-| 想知道 | 去哪 |
+## Start here
+
+| What you want to know | Where to go |
 | --- | --- |
-| 安装 APK、配对电脑 | [README](https://github.com/yunjianmanbu/pilot-link#readme) · [中文](https://github.com/yunjianmanbu/pilot-link/blob/main/README.zh-CN.md) |
-| 打包装机、离线打包、wgt 热更 | [README · 打包](https://github.com/yunjianmanbu/pilot-link/blob/main/README.zh-CN.md) |
-| 连不上，想自己搭中继 | [pilot-connector](https://github.com/yunjianmanbu/pilot-connector) |
-| 界面与交互设计 | [DESIGN.md](https://github.com/yunjianmanbu/pilot-link/blob/main/DESIGN.md) |
+| Install the APK, pair with the desktop | [README](https://github.com/yunjianmanbu/pilot-link#readme) |
+| Build, offline packaging, wgt hot update | [README.zh-CN.md](https://github.com/yunjianmanbu/pilot-link/blob/main/README.zh-CN.md) (in Chinese) |
+| It will not connect and you want your own relay | [pilot-connector](https://github.com/yunjianmanbu/pilot-connector) |
+| UI and interaction design | [DESIGN.md](https://github.com/yunjianmanbu/pilot-link/blob/main/DESIGN.md) |
 
-## 连接是怎么走的
+## How a connection travels
 
 ```
-手机(Pilot Link) ──wss──▶ 中继(pilot-connector) ──wss──▶ 桌面端(Pilot)
-        └──────── 端到端加密的信封，中继只按房间转发 ────────┘
+phone (Pilot Link) ──wss──▶ relay (pilot-connector) ──wss──▶ desktop agent (Pilot)
+        └──────── end-to-end encrypted envelopes, the relay only forwards by room ────────┘
 ```
 
-所以：中继挂了换一个地址即可；中继运营者看不到会话内容。
+So: if a relay goes down, point the phone at another one; and whoever runs the relay cannot read your sessions.
 
-## 出问题该在哪说
+## Where to report something
 
-- 能复现的 bug → [Issues](https://github.com/yunjianmanbu/pilot-link/issues/new/choose)
-- 用法提问 → [Discussions](https://github.com/yunjianmanbu/pilot/discussions)
-- 安全漏洞 → [SECURITY.md](https://github.com/yunjianmanbu/pilot-link/blob/main/SECURITY.md)
+- A reproducible bug → [Issues](https://github.com/yunjianmanbu/pilot-link/issues/new/choose)
+- Usage questions → [Discussions](https://github.com/yunjianmanbu/pilot/discussions)
+- Security vulnerability → [SECURITY.md](https://github.com/yunjianmanbu/pilot-link/blob/main/SECURITY.md)
